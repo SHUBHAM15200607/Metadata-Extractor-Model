@@ -1,0 +1,45 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 20px;
+    color: #222;
+    line-height: 1.5;
+}
+h1 { color: #111; }
+form {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f4f4f4;
+    border-radius: 6px;
+}
+button {
+    padding: 8px 16px;
+    margin-left: 10px;
+    cursor: pointer;
+    background: #0056b3;
+    color: white;
+    border: none;
+    border-radius: 4px;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 15px;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px 10px;
+    text-align: left;
+    word-break: break-word;
+}
+th {
+    background: #0056b3;
+    color: white;
+}
+tr:nth-child(even) {
+    background: #f9f9f9;
+}
+hr {
+    margin: 30px 0;
+}

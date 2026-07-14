@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>File Metadata Extraction Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>File Metadata Extraction Tool</h1>
+    <p>Upload any file (image, PDF, Word document, audio, or video) to see the hidden metadata stored inside it.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">Extract Metadata</button>
+    </form>
+
+    {% if filename %}
+        <h2>Results for: {{ filename }}</h2>
+        <p><strong>Detected type:</strong> {{ file_type }}</p>
+
+        {% if results %}
+        <table>
+            <tr><th>Property</th><th>Value</th></tr>
+            {% for key, value in results.items() %}
+            <tr><td>{{ key }}</td><td>{{ value }}</td></tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+    {% endif %}
+
+    <hr>
+    <h3>Why this matters</h3>
+    <p>
+        Files often carry hidden information beyond what you can see -
+        like the exact location a photo was taken, who authored a document,
+        or what software created a file. This is useful for privacy
+        awareness (knowing what you might be leaking when you share a
+        file) and for digital forensics / OSINT investigations.
+    </p>
+</body>
+</html>
